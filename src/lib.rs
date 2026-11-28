@@ -142,7 +142,7 @@
 //! [futures crate]: https://docs.rs/futures/latest/futures
 //! [futures-rs]: https://crates.io/crates/futures
 //! [futures-rs]: https://docs.rs/futures/latest/futures/stream/struct.FuturesUnordered.html
-//! [FuturesUnordered]: https://docs.rs/unicycle/latest/unicycle/type.FuturesUnordered.html
+//! [FuturesUnordered]: crate::FuturesUnordered
 //! [IndexedStreamsUnordered]: https://docs.rs/unicycle/latest/unicycle/type.IndexedStreamsUnordered.html
 //! [limiting the amount FuturesUnordered is allowed to spin]: https://github.com/rust-lang/futures-rs/pull/2049
 //! [parking_lot]: https://crates.io/crates/parking_lot
@@ -153,7 +153,7 @@
 //! [slab]: https://github.com/carllerche/slab
 //! [spin abnormally]: https://github.com/udoprog/unicycle/blob/main/tests/spinning_futures_unordered_test.rs
 //! [StreamsUnordered]: https://docs.rs/unicycle/latest/unicycle/type.StreamsUnordered.html
-//! [Unordered]: https://docs.rs/unicycle/latest/unicycle/struct.Unordered.html
+//! [Unordered]: crate::Unordered
 
 #![deny(missing_docs)]
 #![cfg_attr(docsrs, feature(doc_cfg))]
