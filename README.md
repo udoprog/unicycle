@@ -15,7 +15,7 @@ Unicycle provides a collection of [Unordered] types:
 
 These are async abstractions that runs a set of futures or streams which may
 complete in any order.
-Similarly to [FuturesUnordered][futures-rs] from the [futures crate].
+Similarly to [FuturesUnordered][futures-rs-unordered] from the [futures crate].
 But we aim to provide a stronger guarantee of fairness (see below), and
 better memory locality for the futures being pollled.
 
@@ -87,16 +87,16 @@ a set of child tasks, and try to do their best to drive them to completion.
 In this regard, it's interesting to talk about _fairness_ in how the tasks
 are being driven.
 
-The current implementation of [FuturesUnordered][futures-rs] maintains a
+The current implementation of [FuturesUnordered][futures-rs-unordered] maintains a
 queue of tasks interested in waking up. As a task is woken up it's added to
 the head of this queue to signal its interest in being polled. When
-[FuturesUnordered][futures-rs] works it drains this queue in a loop and
+[FuturesUnordered][futures-rs-unordered] works it drains this queue in a loop and
 polls the associated task. This process has a side effect where tasks who
 aggressively signal interest in waking up will receive priority and be
 polled more frequently. Since there is a higher chance that while the queue
 is being drained, their interest will be re-added at the head of the queue
 immeidately. This can lead to instances where a small number of tasks can
-can cause the polling loop of [FuturesUnordered][futures-rs] to [spin
+can cause the polling loop of [FuturesUnordered][futures-rs-unordered] to [spin
 abnormally]. This issue was [reported by Jon Gjengset] and is improved on by
 [limiting the amount FuturesUnordered is allowed to spin].
 
@@ -134,8 +134,8 @@ we start the cycle over again.
 [BitSet]: https://docs.rs/uniset/latest/uniset/struct.BitSet.html
 [futures crate]: https://docs.rs/futures/latest/futures
 [futures-rs]: https://crates.io/crates/futures
-[futures-rs]: https://docs.rs/futures/latest/futures/stream/struct.FuturesUnordered.html
-[FuturesUnordered]: https://docs.rs/unicycle/0.11.0/unicycle/type.FuturesUnordered.html
+[futures-rs-unordered]: https://docs.rs/futures/latest/futures/stream/struct.FuturesUnordered.html
+[FuturesUnordered]: https://docs.rs/unicycle/latest/unicycle/type.FuturesUnordered.html
 [IndexedStreamsUnordered]: https://docs.rs/unicycle/latest/unicycle/type.IndexedStreamsUnordered.html
 [limiting the amount FuturesUnordered is allowed to spin]: https://github.com/rust-lang/futures-rs/pull/2049
 [parking_lot]: https://crates.io/crates/parking_lot
@@ -143,7 +143,6 @@ we start the cycle over again.
 [Ready]: https://doc.rust-lang.org/std/task/enum.Poll.html
 [reported by Jon Gjengset]: https://github.com/rust-lang/futures-rs/issues/2047
 [Slab]: https://docs.rs/slab/latest/slab/struct.Slab.html
-[slab]: https://github.com/carllerche/slab
 [spin abnormally]: https://github.com/udoprog/unicycle/blob/main/tests/spinning_futures_unordered_test.rs
 [StreamsUnordered]: https://docs.rs/unicycle/latest/unicycle/type.StreamsUnordered.html
-[Unordered]: https://docs.rs/unicycle/0.11.0/unicycle/struct.Unordered.html
+[Unordered]: https://docs.rs/unicycle/latest/unicycle/struct.Unordered.html
