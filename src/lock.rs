@@ -1,4 +1,4 @@
-#[cfg(not(feature = "parking-lot"))]
+#[cfg(not(feature = "parking_lot"))]
 mod internals {
     //! Manual implementation using atomics.
     use std::sync::atomic::{AtomicIsize, Ordering};
@@ -86,7 +86,7 @@ mod internals {
     }
 }
 
-#[cfg(feature = "parking-lot")]
+#[cfg(feature = "parking_lot")]
 mod internals {
     //! Implementation using raw locks from parking_lot.
     // parking_lot's guard state is a stateless marker, so it is not kept

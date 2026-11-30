@@ -1,4 +1,4 @@
-#![cfg(feature = "futures-rs")]
+#![cfg(feature = "futures_rs")]
 #![cfg(not(miri))]
 
 use futures::future::poll_fn;

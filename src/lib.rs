@@ -177,7 +177,7 @@ use std::task::{Context, Poll};
 use self::shared::Shared;
 use self::task::Storage;
 use self::wake_set::WakeSet;
-#[cfg(feature = "futures-rs")]
+#[cfg(feature = "futures_rs")]
 use futures_core::{FusedFuture, FusedStream, Stream};
 
 /// Our very own homemade `ready!` impl.
@@ -222,9 +222,9 @@ mod private {
     pub trait Sealed {}
 
     impl Sealed for super::Futures {}
-    #[cfg(feature = "futures-rs")]
+    #[cfg(feature = "futures_rs")]
     impl Sealed for super::Streams {}
-    #[cfg(feature = "futures-rs")]
+    #[cfg(feature = "futures_rs")]
     impl Sealed for super::IndexedStreams {}
 }
 
@@ -698,8 +698,8 @@ where
 macro_rules! cfg_futures_rs {
     ($($item:item)*) => {
         $(
-            #[cfg(feature = "futures-rs")]
-            #[cfg_attr(docsrs, doc(cfg(feature = "futures-rs")))]
+            #[cfg(feature = "futures_rs")]
+            #[cfg_attr(docsrs, doc(cfg(feature = "futures_rs")))]
             $item
         )*
     }

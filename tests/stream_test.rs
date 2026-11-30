@@ -1,4 +1,4 @@
-#![cfg(feature = "futures-rs")]
+#![cfg(feature = "futures_rs")]
 
 use std::pin::Pin;
 use std::sync::atomic;

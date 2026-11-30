@@ -13,9 +13,9 @@ keywords = ["async", "future", "futures"]
 categories = ["algorithms", "asynchronous"]
 
 [features]
-default = ["futures-rs", "parking-lot"]
-parking-lot = ["lock_api", "parking_lot"]
-futures-rs = ["futures-core"]
+default = ["futures_rs", "parking_lot"]
+parking_lot = ["dep:lock_api", "dep:parking_lot"]
+futures_rs = ["dep:futures-core"]
 
 [dependencies]
 futures-core = { version = "0.3.28", optional = true }
