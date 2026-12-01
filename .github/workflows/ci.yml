@@ -12,15 +12,26 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
+env:
+  RUSTFLAGS: -D warnings
+  RUSTDOCFLAGS: -D warnings
+
 jobs:
   msrv:
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v7
     - uses: dtolnay/rust-toolchain@1.95
-    - run: cargo build --workspace --lib
-    - run: cargo build --workspace --lib --no-default-features
     - run: cargo build --workspace --lib --all-features
+
+  build:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v7
+    - uses: dtolnay/rust-toolchain@stable
+    - run: cargo build --workspace --lib
+    - run: cargo build --workspace --lib --all-features
+    - run: cargo build --workspace --lib --no-default-features
     - run: cargo build --workspace --lib --no-default-features --features futures_rs
     - run: cargo build --workspace --lib --no-default-features --features parking_lot
 
@@ -39,7 +50,7 @@ jobs:
     - uses: dtolnay/rust-toolchain@stable
       with:
         components: clippy
-    - run: cargo clippy --workspace --all-features --all-targets -- -D warnings
+    - run: cargo clippy --workspace --all-features --all-targets
 
   rustfmt:
     runs-on: ubuntu-latest
